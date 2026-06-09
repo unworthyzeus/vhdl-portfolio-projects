@@ -43,6 +43,16 @@ begin
     assert spike = '1' report "expected spike" severity failure;
     assert membrane = to_signed(0, 16) report "membrane reset is incorrect" severity failure;
     in_valid <= '0';
+    wait for 10 ns;
+    assert spike = '0' report "idle spike is incorrect" severity failure;
+    assert membrane = to_signed(0, 16) report "idle membrane hold is incorrect" severity failure;
+
+    current <= to_signed(3, 16);
+    in_valid <= '1';
+    wait for 10 ns;
+    assert spike = '0' report "unexpected spike below threshold" severity failure;
+    assert membrane = to_signed(2, 16) report "subthreshold membrane is incorrect" severity failure;
+
     wait;
   end process;
 end architecture;

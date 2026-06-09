@@ -35,6 +35,18 @@ begin
     wait for 1 ns;
     assert unsigned(y) > to_unsigned(32, 8) report "local detail was not enhanced" severity failure;
 
+    p00 <= x"00"; p01 <= x"00"; p02 <= x"00";
+    p10 <= x"00"; p11 <= x"FF"; p12 <= x"00";
+    p20 <= x"00"; p21 <= x"00"; p22 <= x"00";
+    wait for 1 ns;
+    assert y = x"FF" report "high saturation is incorrect" severity failure;
+
+    p00 <= x"FF"; p01 <= x"FF"; p02 <= x"FF";
+    p10 <= x"FF"; p11 <= x"00"; p12 <= x"FF";
+    p20 <= x"FF"; p21 <= x"FF"; p22 <= x"FF";
+    wait for 1 ns;
+    assert y = x"00" report "low saturation is incorrect" severity failure;
+
     wait;
   end process;
 end architecture;

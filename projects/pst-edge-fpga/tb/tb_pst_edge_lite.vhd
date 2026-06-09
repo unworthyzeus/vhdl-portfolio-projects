@@ -40,6 +40,22 @@ begin
     wait for 1 ns;
     assert edge_mask = '0' report "unexpected false edge" severity failure;
 
+    gx <= to_signed(-80, 12);
+    gy <= to_signed(0, 12);
+    center_pixel <= x"00";
+    wait for 1 ns;
+    assert edge_mask = '1' report "negative horizontal edge was missed" severity failure;
+    assert phase_sector = "100" report "negative horizontal phase sector is incorrect" severity failure;
+
+    gx <= to_signed(0, 12);
+    gy <= to_signed(70, 12);
+    wait for 1 ns;
+    assert phase_sector = "010" report "positive vertical phase sector is incorrect" severity failure;
+
+    gy <= to_signed(-70, 12);
+    wait for 1 ns;
+    assert phase_sector = "110" report "negative vertical phase sector is incorrect" severity failure;
+
     wait;
   end process;
 end architecture;

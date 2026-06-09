@@ -30,6 +30,20 @@ begin
     assert vy = to_signed(0, 2) report "vy is incorrect" severity failure;
     assert confidence = to_unsigned(1, 4) report "confidence is incorrect" severity failure;
 
+    prev_mask <= "000010000";
+    curr_mask <= "100000000";
+    wait for 1 ns;
+    assert vx = to_signed(1, 2) report "diagonal vx is incorrect" severity failure;
+    assert vy = to_signed(1, 2) report "diagonal vy is incorrect" severity failure;
+    assert confidence = to_unsigned(1, 4) report "diagonal confidence is incorrect" severity failure;
+
+    prev_mask <= "000000000";
+    curr_mask <= "000000000";
+    wait for 1 ns;
+    assert vx = to_signed(0, 2) report "empty vx is incorrect" severity failure;
+    assert vy = to_signed(0, 2) report "empty vy is incorrect" severity failure;
+    assert confidence = to_unsigned(0, 4) report "empty confidence is incorrect" severity failure;
+
     wait;
   end process;
 end architecture;

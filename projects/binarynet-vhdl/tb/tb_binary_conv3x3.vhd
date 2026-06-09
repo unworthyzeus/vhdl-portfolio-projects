@@ -35,6 +35,17 @@ begin
     assert match_count = to_unsigned(0, 4) report "zero match count is incorrect" severity failure;
     assert activation = '0' report "unexpected activation" severity failure;
 
+    pixels <= "111111111";
+    weights <= "111110000";
+    wait for 1 ns;
+    assert match_count = to_unsigned(5, 4) report "threshold match count is incorrect" severity failure;
+    assert activation = '1' report "threshold equality did not activate" severity failure;
+
+    weights <= "111100000";
+    wait for 1 ns;
+    assert match_count = to_unsigned(4, 4) report "below threshold match count is incorrect" severity failure;
+    assert activation = '0' report "below threshold activated unexpectedly" severity failure;
+
     wait;
   end process;
 end architecture;
