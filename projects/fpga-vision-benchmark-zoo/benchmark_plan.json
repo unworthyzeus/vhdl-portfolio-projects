@@ -1,0 +1,27 @@
+{
+  "board_targets": [
+    "Artix 7",
+    "Cyclone V",
+    "Zynq 7020",
+    "Zynq UltraScale+"
+  ],
+  "image_sizes": [
+    "128x128",
+    "640x480",
+    "1280x720",
+    "1920x1080"
+  ],
+  "reports": [
+    "simulation_correctness",
+    "synthesis_resources",
+    "throughput_estimate",
+    "visual_quality"
+  ],
+  "github_outputs": [
+    "resources_table.md",
+    "latency_table.md",
+    "before_after_gallery.md",
+    "architecture_diagrams.md"
+  ]
+}
+

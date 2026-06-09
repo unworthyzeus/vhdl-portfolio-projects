@@ -1,0 +1,22 @@
+{
+  "name": "sobel_retinex_demo",
+  "image_width": 640,
+  "pixel_bits": 8,
+  "stages": [
+    {
+      "type": "window3x3",
+      "name": "win"
+    },
+    {
+      "type": "sobel3x3",
+      "name": "sobel"
+    },
+    {
+      "type": "retinex_lite3x3",
+      "name": "retinex",
+      "detail_gain": 2,
+      "black_lift": 4
+    }
+  ]
+}
+
