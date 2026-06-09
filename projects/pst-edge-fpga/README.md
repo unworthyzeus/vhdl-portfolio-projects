@@ -1,28 +1,28 @@
 # PST Edge FPGA
 
-Detector de bordes inspirado en Phase Stretch Transform para FPGA. Es una alternativa más original que Sobel o Canny y queda especialmente bien como proyecto de portfolio porque mezcla visión, señales, aproximación fixed point y diseño hardware.
+An FPGA edge detector inspired by Phase Stretch Transform. It is a more distinctive portfolio project than a plain Sobel or Canny implementation because it combines vision, signal processing, fixed point approximation and hardware design.
 
-## Qué hay implementado
+## Implemented
 
-* Núcleo `pst_edge_lite.vhd`.
-* Estimación de puntuación de borde a partir de gradientes.
-* Término no lineal barato para aproximar una respuesta tipo fase.
-* Umbral adaptativo según intensidad local.
-* Sector de fase simplificado para análisis de orientación.
-* Banco de pruebas VHDL y modelo Python.
+* `pst_edge_lite.vhd` core.
+* Edge score estimation from gradients.
+* Cheap nonlinear term that approximates a phase style response.
+* Adaptive threshold based on local intensity.
+* Simplified phase sector for orientation analysis.
+* VHDL testbench and Python model.
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  A["Imagen gris"] --> B["Ventana 3x3"]
-  B --> C["Gradientes Sobel"]
-  C --> D["Puntuación tipo fase"]
-  D --> E["Umbral adaptativo"]
-  E --> F["Mapa de bordes"]
+  A["Grayscale image"] --> B["3x3 window"]
+  B --> C["Sobel gradients"]
+  C --> D["Phase style score"]
+  D --> E["Adaptive threshold"]
+  E --> F["Edge map"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 rtl/
@@ -39,27 +39,27 @@ scripts/
   run_ghdl_tests.ps1
 ```
 
-## Uso rápido
+## Quick Start
 
 ```powershell
 python reference/pst_edge_lite_ref.py
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Qué enseñar en GitHub
+## What To Show On GitHub
 
-* Comparación visual contra Sobel y Canny.
-* Histograma de `edge_score`.
-* Tabla de recursos con y sin término no lineal.
-* Discusión de fixed point y saturación.
+* Visual comparison against Sobel and Canny.
+* `edge_score` histogram.
+* Resource table with and without the nonlinear term.
+* Fixed point and saturation discussion.
 
-## Paper base
+## Research Base
 
-Phase Stretch Transform propone una transformación inspirada en fenómenos físicos para detectar transiciones de intensidad. Este repositorio toma esa idea como inspiración y la convierte en un núcleo VHDL ligero.
+Phase Stretch Transform proposes a physics inspired transform for detecting intensity transitions. This project uses that idea as inspiration and turns it into a lightweight VHDL core.
 
 ## Roadmap
 
-* Añadir pipeline completo con `window3x3` y `sobel3x3`.
-* Añadir salida PGM desde testbench.
-* Comparar contra OpenCV.
-* Sintetizar versiones con y sin multiplicación.
+* Add a complete pipeline with `window3x3` and `sobel3x3`.
+* Add PGM output from the testbench.
+* Compare against OpenCV.
+* Synthesize versions with and without multiplication.

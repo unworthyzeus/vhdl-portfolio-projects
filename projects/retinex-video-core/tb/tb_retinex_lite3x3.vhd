@@ -29,13 +29,12 @@ begin
     p10 <= x"0A"; p11 <= x"0A"; p12 <= x"0A";
     p20 <= x"0A"; p21 <= x"0A"; p22 <= x"0A";
     wait for 1 ns;
-    assert y = x"0E" report "realce plano incorrecto" severity failure;
+    assert y = x"0E" report "flat enhancement is incorrect" severity failure;
 
     p11 <= x"20";
     wait for 1 ns;
-    assert unsigned(y) > to_unsigned(32, 8) report "detalle local no realzado" severity failure;
+    assert unsigned(y) > to_unsigned(32, 8) report "local detail was not enhanced" severity failure;
 
     wait;
   end process;
 end architecture;
-

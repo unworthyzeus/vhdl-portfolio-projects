@@ -11,5 +11,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -a --std=08 generated/sobel_retinex_demo.vhd
 & $Ghdl -a --std=08 generated/pst_pipeline_demo.vhd
 
-Write-Host "Diseños generados analizados correctamente."
-
+Write-Host "Generated designs analyzed successfully."

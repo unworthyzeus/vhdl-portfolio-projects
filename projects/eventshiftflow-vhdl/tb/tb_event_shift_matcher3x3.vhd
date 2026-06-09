@@ -26,11 +26,10 @@ begin
     prev_mask <= "000010000";
     curr_mask <= "000100000";
     wait for 1 ns;
-    assert vx = to_signed(1, 2) report "vx incorrecto" severity failure;
-    assert vy = to_signed(0, 2) report "vy incorrecto" severity failure;
-    assert confidence = to_unsigned(1, 4) report "confianza incorrecta" severity failure;
+    assert vx = to_signed(1, 2) report "vx is incorrect" severity failure;
+    assert vy = to_signed(0, 2) report "vy is incorrect" severity failure;
+    assert confidence = to_unsigned(1, 4) report "confidence is incorrect" severity failure;
 
     wait;
   end process;
 end architecture;
-

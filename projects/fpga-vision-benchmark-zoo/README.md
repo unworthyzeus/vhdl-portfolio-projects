@@ -1,21 +1,21 @@
 # FPGA Vision Benchmark Zoo
 
-Banco común para comparar los repos FPGA de visión como si fueran una pequeña suite de investigación. Este repositorio no contiene todos los RTL: referencia a los repos separados y define métricas, formatos y planes de benchmark.
+A shared benchmark layer for comparing the FPGA vision projects as a small research suite. This folder does not contain all RTL cores. It defines metrics, formats and benchmark plans for the project collection.
 
-## Objetivo
+## Goal
 
-Unificar cómo se reportan recursos, latencia, calidad visual y precisión para que cada proyecto pueda compararse de forma clara.
+Unify how resources, latency, visual quality and precision are reported so every project can be compared clearly.
 
-## Métricas
+## Metrics
 
-* LUT, FF, BRAM y DSP.
+* LUT, FF, BRAM and DSP.
 * Fmax.
-* Latencia en ciclos.
-* FPS estimados.
-* Error frente a modelo Python.
-* PSNR, SSIM o métrica específica del algoritmo.
+* Latency in cycles.
+* Estimated FPS.
+* Error against the Python reference model.
+* PSNR, SSIM or algorithm specific metrics.
 
-## Algoritmos previstos
+## Planned Algorithms
 
 * Sobel.
 * PST Edge.
@@ -25,18 +25,18 @@ Unificar cómo se reportan recursos, latencia, calidad visual y precisión para 
 * EventShiftFlow.
 * SNN Retina.
 
-## Resultado esperado
+## Expected Output
 
-Una tabla reproducible que convierta el repo en algo fácil de evaluar de un vistazo.
+A reproducible table that makes the project collection easy to evaluate at a glance.
 
-## Estructura
+## Structure
 
 ```text
 manifest.json
 benchmark_plan.json
 ```
 
-## Repos relacionados
+## Related Projects
 
 * `binarynet-vhdl`
 * `tinyvit2vhdl`
@@ -48,7 +48,7 @@ benchmark_plan.json
 
 ## Roadmap
 
-* Añadir parser de reportes Vivado.
-* Añadir parser de reportes Quartus.
-* Generar tablas Markdown automáticamente.
-* Añadir galería de resultados visuales.
+* Add a Vivado report parser.
+* Add a Quartus report parser.
+* Generate Markdown tables automatically.
+* Add a visual result gallery.

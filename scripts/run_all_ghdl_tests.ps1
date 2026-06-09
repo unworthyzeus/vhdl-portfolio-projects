@@ -27,5 +27,4 @@ foreach ($project in $projects) {
   }
 }
 
-Write-Host "Todas las pruebas disponibles han terminado."
-
+Write-Host "All available tests have completed."

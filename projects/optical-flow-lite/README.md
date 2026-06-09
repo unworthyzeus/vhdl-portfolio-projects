@@ -1,27 +1,27 @@
 # Optical Flow Lite
 
-Lucas Kanade ligero para FPGA. La meta es calcular flujo local con ventanas 3x3 y separar la parte cara de división para poder experimentar con LUTs, recíprocos aproximados o Newton Raphson.
+A lightweight Lucas Kanade core for FPGA. The goal is to compute local flow with 3x3 windows and keep division as a separate stage, so LUT reciprocals or Newton Raphson approximations can be explored.
 
-## Qué hay implementado
+## Implemented
 
-* Acumulación de productos de gradientes en una ventana 3x3.
-* Cálculo de determinante del sistema 2x2.
-* Numeradores `u_num` y `v_num`.
-* Señal de solución válida para evitar regiones mal condicionadas.
-* Banco de pruebas VHDL y modelo Python.
+* Gradient product accumulation over a 3x3 window.
+* 2x2 system determinant.
+* `u_num` and `v_num` numerators.
+* Valid solution signal to reject poorly conditioned regions.
+* VHDL testbench and Python model.
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  A["Frame t"] --> C["Gradientes Ix Iy It"]
-  B["Frame t menos 1"] --> C
-  C --> D["Sumas 3x3"]
-  D --> E["Sistema 2x2"]
+  A["Frame t"] --> C["Gradients Ix Iy It"]
+  B["Frame t minus 1"] --> C
+  C --> D["3x3 sums"]
+  D --> E["2x2 system"]
   E --> F["u_num v_num det"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 rtl/
@@ -34,33 +34,33 @@ scripts/
   run_ghdl_tests.ps1
 ```
 
-## Uso rápido
+## Quick Start
 
 ```powershell
 python reference/lk3x3_solver_ref.py
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Siguiente paso técnico
+## Next Technical Step
 
-Añadir un recíproco por LUT o Newton Raphson de baja precisión para obtener `u = u_num / det` y `v = v_num / det`.
+Add a LUT reciprocal or low precision Newton Raphson stage to compute `u = u_num / det` and `v = v_num / det`.
 
-## Paper base
+## Research Base
 
-Las implementaciones multiescala de Lucas Kanade y Horn Schunck en FPGA demuestran que el flujo óptico clásico sigue siendo relevante cuando se necesita latencia baja.
+Multiscale FPGA implementations of Lucas Kanade and Horn Schunck show that classical optical flow is still relevant when low latency is required.
 
-## Métricas a publicar
+## Metrics To Publish
 
-| Métrica | Objetivo |
+| Metric | Target |
 | --- | --- |
-| Error | endpoint error frente a Python |
-| Latencia | acumulación local por ventana |
-| Recursos | coste de acumuladores y multiplicadores |
-| Robustez | porcentaje de soluciones válidas |
+| Error | endpoint error against Python |
+| Latency | local accumulation per window |
+| Resources | accumulator and multiplier cost |
+| Robustness | percentage of valid solutions |
 
 ## Roadmap
 
-* Añadir cálculo de gradientes desde dos frames.
-* Añadir división aproximada.
-* Añadir pirámide multiescala.
-* Visualizar vectores sobre vídeo.
+* Add gradient computation from two frames.
+* Add approximate division.
+* Add a multiscale pyramid.
+* Visualize vectors over video.

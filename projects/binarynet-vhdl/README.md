@@ -1,29 +1,29 @@
 # BinaryNet VHDL
 
-Acelerador VHDL para redes neuronales binarias en FPGA. El objetivo es mostrar cómo una CNN pequeña puede transformarse en hardware muy barato usando XNOR, popcount, umbrales y ejecución streaming.
+A VHDL accelerator base for binary neural networks on FPGA. The goal is to show how a small CNN can be mapped into very cheap hardware using XNOR, popcount, thresholds and streaming execution.
 
-Este repositorio está pensado como una pieza de portfolio: RTL legible, banco de pruebas, modelo Python de referencia y una línea clara hacia una demo completa con imágenes reales.
+This project is meant to work as a portfolio piece: readable RTL, a testbench, a Python reference model and a clear path toward a complete image demo.
 
-## Características
+## Features
 
-* Convolución binaria 3x3 con umbral programable.
-* Núcleo XNOR popcount parametrizable.
-* Testbench VHDL con `assert`.
-* Modelo Python de referencia para validar resultados.
-* Diseño orientado a integrarse con ventanas 3x3 y pipelines de vídeo.
+* Binary 3x3 convolution with a programmable threshold.
+* Parameterizable XNOR popcount core.
+* VHDL testbench with assertions.
+* Python reference model for result checking.
+* Designed to integrate with 3x3 windows and video pipelines.
 
-## Arquitectura RTL
+## RTL Architecture
 
 ```mermaid
 flowchart LR
-  A["Ventana 3x3"] --> B["Binarización"]
-  B --> C["XNOR con pesos"]
+  A["3x3 Window"] --> B["Binarization"]
+  B --> C["XNOR with weights"]
   C --> D["Popcount"]
-  D --> E["Umbral"]
-  E --> F["Activación binaria"]
+  D --> E["Threshold"]
+  E --> F["Binary activation"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 rtl/
@@ -37,32 +37,32 @@ scripts/
   run_ghdl_tests.ps1
 ```
 
-## Uso rápido
+## Quick Start
 
 ```powershell
 python reference/binary_conv3x3_ref.py
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Papers base
+## Research Base
 
-* FINN: redes neuronales binarias rápidas y escalables en FPGA.
-* FINN R: exploración automática de redes cuantizadas.
-* Binary and ternary neural networks with HLS4ML.
+* FINN: fast and scalable binary neural networks on FPGA.
+* FINN R: automatic exploration of quantized neural networks.
+* Binary and ternary neural networks with hls4ml.
 
-## Métricas a publicar
+## Metrics To Publish
 
-| Métrica | Objetivo |
+| Metric | Target |
 | --- | --- |
-| Latencia | 1 ciclo para el núcleo combinacional |
+| Latency | 1 cycle for the combinational core |
 | DSP | 0 |
-| BRAM | 0 para el núcleo 3x3 |
-| Calidad | Exactitud bit a bit frente a Python |
+| BRAM | 0 for the 3x3 core |
+| Quality | Bit exact against Python |
 
 ## Roadmap
 
-* Añadir binarización desde píxeles de 8 bits.
-* Añadir pooling binario.
-* Exportar pesos desde PyTorch o Brevitas.
-* Montar una CNN completa para MNIST o CIFAR reducido.
-* Sintetizar en Artix 7 y Zynq 7020.
+* Add binarization from 8 bit pixels.
+* Add binary pooling.
+* Export weights from PyTorch or Brevitas.
+* Build a complete CNN for MNIST or reduced CIFAR.
+* Synthesize on Artix 7 and Zynq 7020.

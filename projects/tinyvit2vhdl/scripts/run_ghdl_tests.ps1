@@ -10,5 +10,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_qkv_dot_int8
 & $Ghdl -r --std=08 tb_qkv_dot_int8 --assert-level=error
 
-Write-Host "Pruebas de tinyvit2vhdl superadas."
-
+Write-Host "tinyvit2vhdl tests passed."

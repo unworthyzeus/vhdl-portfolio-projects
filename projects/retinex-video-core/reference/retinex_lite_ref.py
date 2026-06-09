@@ -7,7 +7,7 @@ def clamp_u8(value: int) -> int:
 
 def retinex_lite3x3(window: list[int], detail_gain: int = 2, black_lift: int = 4) -> int:
     if len(window) != 9:
-        raise ValueError("La ventana debe tener 9 píxeles.")
+        raise ValueError("The window must contain 9 pixels.")
     blur = (sum(window) + 4) // 9
     center = window[4]
     return clamp_u8(center + detail_gain * (center - blur) + black_lift)
@@ -15,4 +15,3 @@ def retinex_lite3x3(window: list[int], detail_gain: int = 2, black_lift: int = 4
 
 if __name__ == "__main__":
     print(retinex_lite3x3([10] * 9))
-

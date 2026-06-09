@@ -46,9 +46,8 @@ begin
     iy_flat <= pack9(0);
     it_flat <= pack9(-1);
     wait for 1 ns;
-    assert det = to_signed(0, 32) report "determinante uniforme incorrecto" severity failure;
-    assert valid_solution = '0' report "sistema mal condicionado marcado como válido" severity failure;
+    assert det = to_signed(0, 32) report "uniform determinant is incorrect" severity failure;
+    assert valid_solution = '0' report "poorly conditioned system marked as valid" severity failure;
     wait;
   end process;
 end architecture;
-

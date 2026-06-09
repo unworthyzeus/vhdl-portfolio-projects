@@ -12,12 +12,12 @@ def load_spec(path: Path) -> dict[str, Any]:
         try:
             import yaml  # type: ignore
         except ImportError as exc:
-            raise SystemExit("Para leer YAML instala PyYAML o usa JSON.") from exc
+            raise SystemExit("Install PyYAML to read YAML, or use JSON.") from exc
         data = yaml.safe_load(text)
     else:
         data = json.loads(text)
     if not isinstance(data, dict):
-        raise SystemExit("La especificación debe ser un objeto JSON o YAML.")
+        raise SystemExit("The specification must be a JSON or YAML object.")
     return data
 
 
@@ -132,7 +132,7 @@ def generate(spec: dict[str, Any]) -> str:
     name = ident(str(spec.get("name", "generated_pipeline")))
     stages = spec.get("stages", [])
     if not isinstance(stages, list) or not stages:
-        raise SystemExit("La especificación necesita una lista no vacía de etapas.")
+        raise SystemExit("The specification needs a non empty list of stages.")
 
     lines = emit_header(name)
     declarations: list[str] = []
@@ -144,7 +144,7 @@ def generate(spec: dict[str, Any]) -> str:
 
     for index, raw_stage in enumerate(stages):
         if not isinstance(raw_stage, dict):
-            raise SystemExit(f"Etapa {index} inválida.")
+            raise SystemExit(f"Invalid stage at index {index}.")
         stage_type = str(raw_stage.get("type", ""))
         stage_name = ident(str(raw_stage.get("name", f"s{index}_{stage_type}")))
 
@@ -156,7 +156,7 @@ def generate(spec: dict[str, Any]) -> str:
             last_valid = f"{stage_name}_valid"
         elif stage_type == "sobel3x3":
             if last_window is None:
-                raise SystemExit("sobel3x3 necesita una etapa window3x3 previa.")
+                raise SystemExit("sobel3x3 needs a previous window3x3 stage.")
             declarations.append(f"  signal {stage_name}_gx : signed(11 downto 0);")
             declarations.append(f"  signal {stage_name}_gy : signed(11 downto 0);")
             declarations.append(f"  signal {stage_name}_mag : std_logic_vector(7 downto 0);")
@@ -164,14 +164,14 @@ def generate(spec: dict[str, Any]) -> str:
             final_pixel = f"{stage_name}_mag"
         elif stage_type == "retinex_lite3x3":
             if last_window is None:
-                raise SystemExit("retinex_lite3x3 necesita una etapa window3x3 previa.")
+                raise SystemExit("retinex_lite3x3 needs a previous window3x3 stage.")
             gain = int(raw_stage.get("detail_gain", 2))
             lift = int(raw_stage.get("black_lift", 4))
             declarations.append(f"  signal {stage_name}_pixel : std_logic_vector(7 downto 0);")
             instances.extend(emit_retinex_instance(stage_name, last_window, gain, lift))
             final_pixel = f"{stage_name}_pixel"
         else:
-            raise SystemExit(f"Tipo de etapa no soportado: {stage_type}")
+            raise SystemExit(f"Unsupported stage type: {stage_type}")
 
     lines.extend(declarations)
     lines += ["begin", ""]
@@ -186,7 +186,7 @@ def generate(spec: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Genera pipelines VHDL de visión.")
+    parser = argparse.ArgumentParser(description="Generate VHDL vision pipelines.")
     parser.add_argument("spec", type=Path)
     parser.add_argument("-o", "--output", type=Path)
     args = parser.parse_args()
@@ -202,4 +202,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -1,50 +1,50 @@
-# Nombre del experimento
+# Experiment Name
 
 ## Paper
 
-* Título:
-* Autores:
-* Enlace:
-* Año:
+* Title:
+* Authors:
+* Link:
+* Year:
 
-## Ecuación o bloque elegido
+## Selected Equation Or Block
 
-Describe aquí la parte concreta que se pasa a hardware.
+Describe the specific part that is mapped to hardware.
 
-## Modelo de referencia
+## Reference Model
 
-Ruta del modelo Python:
+Python model path:
 
 ```text
 reference/model.py
 ```
 
-## Decisiones de hardware
+## Hardware Decisions
 
-* Precisión:
-* Saturación:
-* Redondeo:
-* Memoria:
-* Latencia esperada:
+* Precision:
+* Saturation:
+* Rounding:
+* Memory:
+* Expected latency:
 
 ## RTL
 
-Ruta del núcleo:
+Core path:
 
 ```text
 rtl/core.vhd
 ```
 
-## Validación
+## Validation
 
-* Banco de pruebas:
-* Vectores usados:
-* Resultado:
-* Diferencia frente al modelo:
+* Testbench:
+* Test vectors:
+* Result:
+* Difference against the model:
 
-## Síntesis
+## Synthesis
 
-| FPGA | LUT | FF | BRAM | DSP | Fmax | Latencia |
+| FPGA | LUT | FF | BRAM | DSP | Fmax | Latency |
 | --- | --- | --- | --- | --- | --- | --- |
-| Por medir | | | | | | |
+| To measure | | | | | | |
 

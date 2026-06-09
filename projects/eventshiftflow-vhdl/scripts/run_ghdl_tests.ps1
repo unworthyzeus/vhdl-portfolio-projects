@@ -9,5 +9,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_event_shift_matcher3x3
 & $Ghdl -r --std=08 tb_event_shift_matcher3x3 --assert-level=error
 
-Write-Host "Pruebas de eventshiftflow-vhdl superadas."
-
+Write-Host "eventshiftflow-vhdl tests passed."

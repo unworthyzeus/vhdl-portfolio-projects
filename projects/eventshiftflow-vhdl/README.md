@@ -1,29 +1,29 @@
 # EventShiftFlow VHDL
 
-Estimador de movimiento para visión event based. En vez de reconstruir frames, compara máscaras binarias de eventos entre bines temporales y devuelve una velocidad discreta.
+A motion estimator for event based vision. Instead of reconstructing frames, it compares binary event masks across temporal bins and returns a discrete velocity.
 
-Este proyecto está pensado para enseñar una idea muy FPGA friendly: muchos bits, registros, contadores y comparadores, casi nada de aritmética pesada.
+This project highlights a very FPGA friendly idea: bits, registers, counters and comparators with almost no heavy arithmetic.
 
-## Qué hay implementado
+## Implemented
 
-* Matcher 3x3 con nueve hipótesis de desplazamiento.
-* Salida `vx`, `vy` y confianza.
-* Banco de pruebas VHDL.
-* Modelo Python equivalente.
+* 3x3 matcher with nine displacement hypotheses.
+* `vx`, `vy` and confidence outputs.
+* VHDL testbench.
+* Equivalent Python model.
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  A["Eventos x y polaridad"] --> B["Bines temporales"]
-  B --> C["Máscara 3x3 actual"]
-  B --> D["Máscara 3x3 previa"]
+  A["Events x y polarity"] --> B["Temporal bins"]
+  B --> C["Current 3x3 mask"]
+  B --> D["Previous 3x3 mask"]
   C --> E["Shift matcher"]
   D --> E
-  E --> F["vx vy confianza"]
+  E --> F["vx vy confidence"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 rtl/
@@ -36,33 +36,33 @@ scripts/
   run_ghdl_tests.ps1
 ```
 
-## Uso rápido
+## Quick Start
 
 ```powershell
 python reference/event_shift_matcher_ref.py
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Por qué mola
+## Why It Is Interesting
 
-Es muy compatible con FPGA: bits, registros de desplazamiento, contadores y comparadores. Casi nada de multiplicadores.
+It maps naturally to FPGA logic: bits, shift registers, counters and comparators. Almost no multipliers are needed.
 
-## Paper base
+## Research Base
 
-EventShiftFlow y hARMS son referencias fuertes para flujo óptico con sensores de eventos y hardware de baja potencia.
+EventShiftFlow and hARMS are strong references for event camera optical flow and low power hardware.
 
-## Métricas a publicar
+## Metrics To Publish
 
-| Métrica | Objetivo |
+| Metric | Target |
 | --- | --- |
 | DSP | 0 |
-| Latencia | combinacional para ventana 3x3 |
-| Precisión | acierto de dirección en secuencias sintéticas |
-| Escalado | paralelismo por ventanas |
+| Latency | combinational for a 3x3 window |
+| Accuracy | direction hit rate on synthetic sequences |
+| Scaling | parallelism across windows |
 
 ## Roadmap
 
-* Añadir acumulador de eventos por coordenada.
-* Añadir bines temporales parametrizables.
-* Añadir visualización de campos de velocidad.
-* Probar secuencias sintéticas con velocidades conocidas.
+* Add an event accumulator by coordinate.
+* Add parameterizable temporal bins.
+* Add velocity field visualization.
+* Test synthetic sequences with known velocities.

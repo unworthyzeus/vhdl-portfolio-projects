@@ -32,15 +32,14 @@ begin
     gy <= to_signed(0, 12);
     center_pixel <= x"00";
     wait for 1 ns;
-    assert edge_mask = '1' report "borde esperado" severity failure;
-    assert phase_sector = "000" report "sector de fase incorrecto" severity failure;
+    assert edge_mask = '1' report "expected edge" severity failure;
+    assert phase_sector = "000" report "phase sector is incorrect" severity failure;
 
     gx <= to_signed(1, 12);
     gy <= to_signed(1, 12);
     wait for 1 ns;
-    assert edge_mask = '0' report "borde falso inesperado" severity failure;
+    assert edge_mask = '0' report "unexpected false edge" severity failure;
 
     wait;
   end process;
 end architecture;
-

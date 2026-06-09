@@ -27,15 +27,14 @@ begin
     pixels <= "111000111";
     weights <= "111000111";
     wait for 1 ns;
-    assert match_count = to_unsigned(9, 4) report "count completo incorrecto" severity failure;
-    assert activation = '1' report "activación esperada" severity failure;
+    assert match_count = to_unsigned(9, 4) report "full match count is incorrect" severity failure;
+    assert activation = '1' report "expected activation" severity failure;
 
     weights <= "000111000";
     wait for 1 ns;
-    assert match_count = to_unsigned(0, 4) report "count nulo incorrecto" severity failure;
-    assert activation = '0' report "activación inesperada" severity failure;
+    assert match_count = to_unsigned(0, 4) report "zero match count is incorrect" severity failure;
+    assert activation = '0' report "unexpected activation" severity failure;
 
     wait;
   end process;
 end architecture;
-

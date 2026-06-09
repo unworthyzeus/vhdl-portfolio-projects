@@ -9,4 +9,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_lif_neuron
 & $Ghdl -r --std=08 tb_lif_neuron --assert-level=error --stop-time=50ns
 
-Write-Host "Pruebas de snn-retina-vhdl superadas."
+Write-Host "snn-retina-vhdl tests passed."

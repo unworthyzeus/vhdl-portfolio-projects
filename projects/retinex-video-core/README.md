@@ -1,28 +1,28 @@
 # Retinex Video Core
 
-Núcleo VHDL para mejora de imagen oscura en vídeo streaming. Está inspirado en Retinex, pero usa una aproximación local 3x3 para mantener bajo el coste y poder avanzar hacia un diseño de un píxel por ciclo.
+A VHDL core for low light video enhancement in a streaming pipeline. It is inspired by Retinex, but uses a local 3x3 approximation to keep the cost low and move toward a one pixel per cycle design.
 
-## Qué hay implementado
+## Implemented
 
-* Realce local con media 3x3.
-* Ganancia de detalle parametrizable.
-* Elevación de negros.
-* Saturación a 8 bits.
-* Banco de pruebas VHDL.
-* Modelo Python de referencia.
+* Local enhancement with a 3x3 mean.
+* Parameterizable detail gain.
+* Black level lift.
+* 8 bit saturation.
+* VHDL testbench.
+* Python reference model.
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  A["Píxel entrada"] --> B["Line buffer"]
-  B --> C["Media local"]
-  C --> D["Detalle local"]
-  D --> E["Saturación"]
-  E --> F["Píxel mejorado"]
+  A["Input pixel"] --> B["Line buffer"]
+  B --> C["Local mean"]
+  C --> D["Local detail"]
+  D --> E["Saturation"]
+  E --> F["Enhanced pixel"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 rtl/
@@ -38,33 +38,33 @@ scripts/
   run_ghdl_tests.ps1
 ```
 
-## Uso rápido
+## Quick Start
 
 ```powershell
 python reference/retinex_lite_ref.py
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Paper base
+## Research Base
 
-Los trabajos de Retinex en FPGA muestran que la clave está en evitar frame buffers completos, aproximar filtros caros y mantener un flujo de un píxel por ciclo.
+FPGA Retinex work shows that the key is to avoid full frame buffers, approximate expensive filters and keep a one pixel per cycle stream.
 
-## Demo recomendable
+## Recommended Demo
 
-Usar imágenes de baja luz, medir PSNR o SSIM contra un Retinex software y mostrar antes y después.
+Use low light images, measure PSNR or SSIM against a software Retinex baseline and show before and after images.
 
-## Métricas a publicar
+## Metrics To Publish
 
-| Métrica | Objetivo |
+| Metric | Target |
 | --- | --- |
-| Throughput | 1 píxel por ciclo en pipeline completo |
-| BRAM | solo line buffers |
-| Calidad | SSIM y comparación visual |
-| Latencia | pocas líneas de imagen |
+| Throughput | 1 pixel per cycle in the complete pipeline |
+| BRAM | line buffers only |
+| Quality | SSIM and visual comparison |
+| Latency | a few image lines |
 
 ## Roadmap
 
-* Añadir pipeline top con entrada streaming.
-* Añadir soporte RGB por canal YCrCb.
-* Añadir modelo de imagen PGM.
-* Sintetizar para Artix 7 y Zynq.
+* Add a top level streaming pipeline.
+* Add RGB support through YCrCb.
+* Add a PGM image model.
+* Synthesize for Artix 7 and Zynq.

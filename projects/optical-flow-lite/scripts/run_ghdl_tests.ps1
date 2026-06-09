@@ -9,5 +9,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_lk3x3_solver
 & $Ghdl -r --std=08 tb_lk3x3_solver --assert-level=error
 
-Write-Host "Pruebas de optical-flow-lite superadas."
-
+Write-Host "optical-flow-lite tests passed."

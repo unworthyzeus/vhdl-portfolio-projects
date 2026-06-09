@@ -1,50 +1,50 @@
 # Paper2RTL Experiments
 
-Laboratorio para traducir papers a RTL de forma ordenada. La idea es que cada experimento sea pequeño, reproducible y muy explícito: ecuación del paper, aproximación hardware, modelo Python, VHDL y resultados.
+A lab for translating papers into RTL in a structured way. Each experiment should be small, reproducible and explicit: paper equation, hardware approximation, Python model, VHDL and results.
 
-## Plantilla de experimento
+## Experiment Template
 
-Cada experimento debería tener:
+Each experiment should include:
 
-* `paper.md`: resumen del paper y ecuaciones clave.
-* `model.py`: modelo de referencia.
-* `rtl/`: implementación VHDL.
-* `tb/`: banco de pruebas.
-* `results/`: métricas, capturas y síntesis.
+* `paper.md`: paper summary and key equations.
+* `model.py`: reference model.
+* `rtl/`: VHDL implementation.
+* `tb/`: testbench.
+* `results/`: metrics, captures and synthesis results.
 
-## Flujo de trabajo
+## Workflow
 
 ```mermaid
 flowchart LR
-  A["Paper"] --> B["Ecuación clave"]
-  B --> C["Modelo Python"]
+  A["Paper"] --> B["Key equation"]
+  B --> C["Python model"]
   C --> D["Fixed point"]
-  D --> E["RTL VHDL"]
+  D --> E["VHDL RTL"]
   E --> F["Testbench"]
-  F --> G["Síntesis y métricas"]
+  F --> G["Synthesis and metrics"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 experiment_template.md
 README.md
 ```
 
-## Criterio de calidad
+## Quality Criteria
 
-Un experimento está completo cuando se puede explicar:
+An experiment is complete when it can explain:
 
-* Qué ecuación del paper se implementa.
-* Qué aproximación se hizo para FPGA.
-* Qué precisión se pierde.
-* Qué recursos se ganan.
-* Cómo se reproduce el resultado.
+* Which paper equation is implemented.
+* Which approximation was made for FPGA.
+* Which precision is lost.
+* Which resources are saved.
+* How to reproduce the result.
 
-## Ideas de experimentos
+## Experiment Ideas
 
-* Aproximación de softmax con LUT para TinyViT.
-* Umbral adaptativo para PST Edge.
-* Recíproco aproximado para Lucas Kanade.
-* Conversión de Retinex a fixed point.
-* Router de eventos para SNN.
+* LUT based softmax approximation for TinyViT.
+* Adaptive thresholding for PST Edge.
+* Approximate reciprocal for Lucas Kanade.
+* Retinex conversion to fixed point.
+* Event router for SNN.

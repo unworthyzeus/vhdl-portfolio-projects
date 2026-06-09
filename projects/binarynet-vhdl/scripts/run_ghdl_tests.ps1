@@ -10,5 +10,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_binary_conv3x3
 & $Ghdl -r --std=08 tb_binary_conv3x3 --assert-level=error
 
-Write-Host "Pruebas de binarynet-vhdl superadas."
-
+Write-Host "binarynet-vhdl tests passed."

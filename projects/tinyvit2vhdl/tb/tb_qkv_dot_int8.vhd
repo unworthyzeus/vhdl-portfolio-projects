@@ -35,8 +35,7 @@ begin
                    std_logic_vector(to_signed(1, 8));
     bias <= to_signed(3, 32);
     wait for 1 ns;
-    assert result = to_signed(8, 32) report "dot product incorrecto" severity failure;
+    assert result = to_signed(8, 32) report "dot product is incorrect" severity failure;
     wait;
   end process;
 end architecture;
-

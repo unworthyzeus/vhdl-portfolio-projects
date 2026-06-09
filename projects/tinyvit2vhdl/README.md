@@ -1,27 +1,27 @@
 # TinyViT2VHDL
 
-Bloques VHDL para explorar Vision Transformers pequeños y cuantizados en FPGA. No intenta meter un ViT enorme de golpe: empieza por las primitivas que hacen viable un Tiny ViT didáctico, medible y ampliable.
+VHDL building blocks for exploring small quantized Vision Transformers on FPGA. The project does not try to fit a huge ViT all at once. It starts with the primitives that make a didactic, measurable TinyViT possible.
 
-## Qué hay implementado
+## Implemented
 
-* Producto escalar int8 para Q, K, V o capas lineales.
-* Acumulador parametrizable.
-* Paquete de saturación y utilidades fixed point.
-* Banco de pruebas VHDL.
-* Modelo Python de referencia.
+* Int8 dot product for Q, K, V or linear layers.
+* Parameterizable accumulator.
+* Saturation and fixed point utility package.
+* VHDL testbench.
+* Python reference model.
 
-## Arquitectura objetivo
+## Target Architecture
 
 ```mermaid
 flowchart LR
-  A["Patches"] --> B["Embedding int8"]
+  A["Patches"] --> B["Int8 embedding"]
   B --> C["Q K V"]
-  C --> D["Atención aproximada"]
-  D --> E["MLP cuantizado"]
-  E --> F["Clasificación"]
+  C --> D["Approximate attention"]
+  D --> E["Quantized MLP"]
+  E --> F["Classification"]
 ```
 
-## Estructura
+## Structure
 
 ```text
 rtl/
@@ -35,34 +35,34 @@ scripts/
   run_ghdl_tests.ps1
 ```
 
-## Uso rápido
+## Quick Start
 
 ```powershell
 python reference/qkv_dot_int8_ref.py
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Línea de investigación
+## Research Thread
 
-No intentar meter un ViT enorme. El repo debe enseñar un Tiny ViT didáctico con cuantización mixta, LUTs para softmax aproximado y comparación de precisión frente a PyTorch.
+The goal is to build a compact TinyViT with mixed precision quantization, LUT based softmax approximation and accuracy comparison against PyTorch.
 
-## Paper base
+## Research Base
 
-Auto ViT Acc explora aceleración automática de Vision Transformers en FPGA con cuantización mixta.
+Auto ViT Acc explores automatic FPGA acceleration of Vision Transformers with mixed precision quantization.
 
-## Métricas a publicar
+## Metrics To Publish
 
-| Métrica | Objetivo |
+| Metric | Target |
 | --- | --- |
-| Precisión | int8 con acumulación de 32 bits |
-| DSP | parametrizable según síntesis |
-| Latencia | una etapa combinacional inicial |
-| Error | exactitud entera frente a Python |
+| Precision | int8 with 32 bit accumulation |
+| DSP | depends on synthesis strategy |
+| Latency | initial combinational stage |
+| Error | exact integer match against Python |
 
 ## Roadmap
 
-* Añadir patch embedding.
-* Añadir LUT de softmax aproximado.
-* Añadir normalización simplificada.
-* Exportar pesos desde PyTorch.
-* Comparar DeiT tiny cuantizado frente a versión software.
+* Add patch embedding.
+* Add approximate softmax LUTs.
+* Add simplified normalization.
+* Export weights from PyTorch.
+* Compare quantized DeiT tiny against software.

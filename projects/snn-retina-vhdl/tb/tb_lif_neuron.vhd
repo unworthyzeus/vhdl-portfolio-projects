@@ -38,12 +38,11 @@ begin
     rst <= '0';
     in_valid <= '1';
     wait for 10 ns;
-    assert membrane = to_signed(4, 16) report "membrana tras primer pulso incorrecta" severity failure;
+    assert membrane = to_signed(4, 16) report "membrane after first pulse is incorrect" severity failure;
     wait for 10 ns;
-    assert spike = '1' report "spike esperado" severity failure;
-    assert membrane = to_signed(0, 16) report "reinicio de membrana incorrecto" severity failure;
+    assert spike = '1' report "expected spike" severity failure;
+    assert membrane = to_signed(0, 16) report "membrane reset is incorrect" severity failure;
     in_valid <= '0';
     wait;
   end process;
 end architecture;
-

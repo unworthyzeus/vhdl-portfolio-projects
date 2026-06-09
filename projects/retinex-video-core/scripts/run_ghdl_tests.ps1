@@ -11,5 +11,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_retinex_lite3x3
 & $Ghdl -r --std=08 tb_retinex_lite3x3 --assert-level=error
 
-Write-Host "Pruebas de retinex-video-core superadas."
-
+Write-Host "retinex-video-core tests passed."

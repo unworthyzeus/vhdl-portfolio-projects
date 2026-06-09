@@ -12,5 +12,4 @@ $ErrorActionPreference = "Stop"
 & $Ghdl -e --std=08 tb_pst_edge_lite
 & $Ghdl -r --std=08 tb_pst_edge_lite --assert-level=error
 
-Write-Host "Pruebas de pst-edge-fpga superadas."
-
+Write-Host "pst-edge-fpga tests passed."

@@ -1,17 +1,17 @@
 # VHDLFlow Generator
 
-Generador de pipelines de visión que lee una descripción de alto nivel y produce un top VHDL conectando ventanas, filtros y bloques de procesado.
+A vision pipeline generator that reads a high level description and emits a VHDL top entity connecting windows, filters and processing blocks.
 
-La idea es construir un flujo de auto diseño para FPGA: describes el algoritmo como etapas y el repositorio genera RTL explícito, legible y fácil de sintetizar.
+The idea is to build an FPGA auto design flow: describe the algorithm as stages and generate explicit, readable RTL that is easy to synthesize.
 
-## Qué aporta
+## What It Provides
 
-* Convierte una cadena de etapas en un diseño streaming.
-* Centraliza anchos de imagen, bits por píxel y nombres de señales.
-* Sirve como base para auto diseño de RTL, al estilo de FINN o hls4ml, pero enfocado a VHDL explícito.
-* Genera ejemplos listos para analizar con GHDL.
+* Converts a chain of stages into a streaming design.
+* Centralizes image width, pixel width and signal naming.
+* Acts as a base for RTL auto design, inspired by FINN and hls4ml but focused on explicit VHDL.
+* Generates examples ready for GHDL analysis.
 
-## Entrada prevista
+## Input Example
 
 ```json
 {
@@ -26,11 +26,11 @@ La idea es construir un flujo de auto diseño para FPGA: describes el algoritmo 
 }
 ```
 
-## Resultado
+## Output
 
-Un fichero VHDL con entidad top, señales internas e instancias listas para compilar junto a `rtl_lib`.
+A VHDL file with a top entity, internal signals and instances ready to compile together with `rtl_lib`.
 
-## Estructura
+## Structure
 
 ```text
 tools/
@@ -47,27 +47,27 @@ rtl_lib/
   retinex_lite3x3.vhd
 ```
 
-## Comandos
+## Commands
 
 ```powershell
 ./scripts/generate_examples.ps1
 ./scripts/run_ghdl_tests.ps1
 ```
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  A["JSON o YAML"] --> B["Parser"]
-  B --> C["Planificador de etapas"]
-  C --> D["Emisor VHDL"]
-  D --> E["Top generado"]
-  E --> F["GHDL o síntesis FPGA"]
+  A["JSON or YAML"] --> B["Parser"]
+  B --> C["Stage planner"]
+  C --> D["VHDL emitter"]
+  D --> E["Generated top"]
+  E --> F["GHDL or FPGA synthesis"]
 ```
 
-## Siguientes mejoras
+## Next Steps
 
-* Añadir planificación automática de latencias.
-* Generar bancos de prueba con imágenes PGM.
-* Añadir estimación de recursos antes de sintetizar.
-* Generar diagramas Mermaid para el README del proyecto.
+* Add automatic latency planning.
+* Generate PGM image testbenches.
+* Add resource estimation before synthesis.
+* Generate Mermaid diagrams for project READMEs.

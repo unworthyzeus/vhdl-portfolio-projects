@@ -3,7 +3,7 @@ from __future__ import annotations
 
 def lk3x3(ix: list[int], iy: list[int], it: list[int]) -> dict[str, int | bool]:
     if len(ix) != 9 or len(iy) != 9 or len(it) != 9:
-        raise ValueError("ix, iy e it deben tener 9 elementos.")
+        raise ValueError("ix, iy and it must contain 9 elements.")
 
     sxx = sum(x * x for x in ix)
     syy = sum(y * y for y in iy)
@@ -25,4 +25,3 @@ def lk3x3(ix: list[int], iy: list[int], it: list[int]) -> dict[str, int | bool]:
 
 if __name__ == "__main__":
     print(lk3x3([1] * 9, [0] * 9, [-1] * 9))
-
